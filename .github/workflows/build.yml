@@ -13,9 +13,13 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download S2 Prototype Disassembly
-        run: |
-          git clone --depth 1 https://github.com s2beta
-          python3 convert_ehz.py
+        uses: actions/checkout@v4
+        with:
+          repository: AlexField442/Sonic-2-Simon-Wai-Disassembly
+          path: s2beta
+
+      - name: Convert Emerald Hill Beta
+        run: python3 convert_ehz.py
 
       - name: Install Wine
         run: |
