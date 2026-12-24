@@ -1,4 +1,4 @@
-name: Build Sonic TTS ROM
+name: Build Sonic ROM
 
 on:
   push:
@@ -18,12 +18,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y wine32 wine64
 
-      - name: Build ROM with asm68k
+      - name: Build ROM
         run: |
           wine cmd /c build.bat
+          mv "0.6, the unreleased release.bin" sonic.bin
 
-      - name: Upload built ROM
+      - name: Upload Playable ROM
         uses: actions/upload-artifact@v4
         with:
-          name: sonic-delta-prototype-rom
-          path: "*.bin"
+          name: sonic
+          path: sonic.bin
