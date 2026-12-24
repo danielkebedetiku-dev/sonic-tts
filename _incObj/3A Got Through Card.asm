@@ -145,8 +145,9 @@ Got_NextLevel:	; Routine $A
 		andi.w	#3,d1
 		add.w	d1,d1
 		add.w	d1,d0
-		move.w	LevelOrder(pc,d0.w),d0 ; load level from level order array
-		move.w	d0,(v_zone).w	; set level number
+;move.w	LevelOrder(pc,d0.w),d0 ; load level from level order array
+move.w #$100,d0
+move.w	d0,(v_zone).w	; set level number
 		tst.w	d0
 		bne.s	Got_ChkSS
 		bra.s	Got_Display2
