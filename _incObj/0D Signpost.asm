@@ -98,7 +98,7 @@ Sign_SparkPos:	dc.b -$18,-$10		; x-position, y-position
 ; ===========================================================================
 
 Sign_SonicRun:	; Routine 6
-        move.b  #id_Ending,(v_gamemode).w
+    ;move.b  #id_Ending,(v_gamemode).w
 		tst.w	(v_debuguse).w	; is debug mode	on?
 		bne.w	locret_ECEE	; if yes, branch
 		btst	#1,(v_player+obStatus).w
@@ -124,20 +124,18 @@ Sign_SonicRun:	; Routine 6
 ; ---------------------------------------------------------------------------
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
-
-
 GotThroughAct:
-		tst.b	(v_objspace+$5C0).w
-		bne.s	locret_ECEE
-		move.w	(v_limitright2).w,(v_limitleft2).w
-		clr.b	(v_invinc).w	; disable invincibility
+move.w  #$100,(v_zone).w
+tst.b	(v_objspace+$5C0).w
+bne.s	locret_ECEE
+move.w	(v_limitright2).w,(v_limitleft2).w
+clr.b	(v_invinc).w	; disable invincibility
 		clr.b	(f_timecount).w	; stop time counter
 		move.b	#id_GotThroughCard,(v_objspace+$5C0).w
 		moveq	#plcid_TitleCard,d0
 		jsr	(NewPLC).l	; load title card patterns
 		move.b	#1,(f_endactbonus).w
 		moveq	#0,d0
-		move.b	(v_timemin).w,d0
 		mulu.w	#60,d0		; convert minutes to seconds
 		moveq	#0,d1
 		move.b	(v_timesec).w,d1
