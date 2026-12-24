@@ -20,7 +20,7 @@ AddressSRAM:	equ 3	; 0 = odd+even; 2 = even only; 3 = odd only
 ; Change to 2 to build the version from Sonic Mega Collection, dubbed REVXB, which fixes the infamous "spike bug"
 Revision:	equ 0
 
-ZoneCount:	equ 1	; discrete zones are: GHZ, MZ, SYZ, LZ, SLZ, and SBZ
+ZoneCount: equ 2 ; discrete zones are: GHZ, LZ
 
 OptimiseSound:	equ 0	; change to 1 to optimise sound queuing
 
