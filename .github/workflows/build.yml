@@ -12,6 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Download S2 Prototype Disassembly
+        run: |
+          git clone --depth 1 https://github.com s2beta
+          python3 convert_ehz.py
+
       - name: Install Wine
         run: |
           sudo dpkg --add-architecture i386
