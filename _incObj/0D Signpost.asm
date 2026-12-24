@@ -125,7 +125,6 @@ Sign_SonicRun:	; Routine 6
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 GotThroughAct:
-move.w  #$100,(v_zone).w
 tst.b	(v_objspace+$5C0).w
 bne.s	locret_ECEE
 move.w	(v_limitright2).w,(v_limitleft2).w
