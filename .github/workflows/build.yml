@@ -1,0 +1,29 @@
+name: Build Sonic TTS ROM
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Wine
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y wine32 wine64
+
+      - name: Build ROM with asm68k
+        run: |
+          wine cmd /c build.bat
+
+      - name: Upload built ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonic-delta-prototype-rom
+          path: "*.bin"
